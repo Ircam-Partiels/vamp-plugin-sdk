@@ -76,6 +76,7 @@ public:
 
 #ifdef __APPLE__
     static bool ignoreQuarantine;
+    static std::vector<std::string> quarantineExemptDirectories;
 #endif
     static void *loadLibrary(std::string filename);
     static void unloadLibrary(void *);

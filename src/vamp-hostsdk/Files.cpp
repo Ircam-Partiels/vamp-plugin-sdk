@@ -39,6 +39,7 @@
 #include "Files.h"
 
 #include <cctype> // tolower
+#include <algorithm>
 
 #include <cstring>
 
@@ -61,6 +62,7 @@
 #include <sys/xattr.h>
 #define PLUGIN_SUFFIX "dylib"
 bool Files::ignoreQuarantine = false;
+std::vector<std::string> Files::quarantineExemptDirectories;
 #else /* ! __APPLE__ */
 #define PLUGIN_SUFFIX "so"
 #endif /* ! __APPLE__ */
@@ -238,7 +240,11 @@ Files::loadLibrary(string path)
 #else
 
 #ifdef __APPLE__
-    if(ignoreQuarantine)
+    auto const isExempt = std::any_of(quarantineExemptDirectories.cbegin(), quarantineExemptDirectories.cend(), [&](std::string const& directory)
+    {
+        return path.compare(0, directory.size() + 1, directory + "/") == 0;
+    });
+    if(ignoreQuarantine && !isExempt)
     {
         auto valLength = getxattr(path.c_str(), "com.apple.quarantine", nullptr, 0, 0, 0);
         if(valLength > 0)

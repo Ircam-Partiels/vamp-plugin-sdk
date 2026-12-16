@@ -701,6 +701,11 @@ void PluginLoader::setIgnoreQuanrantineLibs(bool state)
 {
     Files::ignoreQuarantine = state;
 }
+
+void PluginLoader::setQuarantineExemptDirectories(std::vector<std::string> const& directories)
+{
+    Files::quarantineExemptDirectories = directories;
+}
 #endif
     
 void PluginLoader::setBlackListFile(std::string const& path)

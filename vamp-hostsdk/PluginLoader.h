@@ -272,6 +272,14 @@ public:
 
 #ifdef __APPLE__
     static void setIgnoreQuanrantineLibs(bool state);
+
+    /**
+     * Set the directories whose libraries are loaded even if they
+     * are in quarantine and quarantined libraries are ignored (for
+     * example, the libraries signed and notarized with the host
+     * application that cannot always be removed from quarantine).
+     */
+    static void setQuarantineExemptDirectories(std::vector<std::string> const& directories);
 #endif
 
 protected:
